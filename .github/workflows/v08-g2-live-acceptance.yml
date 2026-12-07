@@ -206,7 +206,7 @@ jobs:
           echo "KAFDECK_G4_TERRAFORM_BIN=$lab/terraform/terraform" >> "$GITHUB_ENV"
           echo "KAFDECK_G4_PROVIDER_BIN=$lab/terraform-provider-kafdeck_v0.8.0" >> "$GITHUB_ENV"
       - name: Setup Node for real governance browser acceptance
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24.x'
       - name: Build actual UI and install pinned browser
