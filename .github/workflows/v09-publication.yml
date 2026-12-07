@@ -52,7 +52,7 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ github.sha }}
-      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           cosign-release: v3.0.6
       - name: Prove actual runtime-tag collision rejection and LOCAL key sign/attest/verify without egress
@@ -76,7 +76,7 @@ jobs:
           persist-credentials: false
           ref: ${{ github.sha }}
           fetch-depth: 0
-      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           cosign-release: v3.0.6
       - name: Prepare exact signed media and deterministic two-architecture OCI index without publication
@@ -149,7 +149,7 @@ jobs:
           fetch-depth: 0
       - name: Reject missing owner decision/unprotected or advanced driver before regeneration
         run: python3 -B publication/v09/driver.py preflight
-      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           cosign-release: v3.0.6
       - name: Reproduce the approved selection from immutable signed CI media
