@@ -12,7 +12,7 @@ COPY . .
 RUN dotnet restore Kafdeck.slnx --locked-mode
 RUN dotnet publish src/backend/Kafdeck.Api/Kafdeck.Api.csproj -c Release -o /app/publish --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-noble@sha256:bfd912c83295ce66d4b706ebb8541b9f14259b0e76fbb88b2751f58ce2399d2e AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16-noble@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7 AS runtime
 # Runtime never installs packages. Remove unused APT and libapt entirely
 # (CVE-2026-109518); purge performs no package download or upgrade.
 RUN apt-get -o Acquire::Retries=0 purge -y --allow-remove-essential apt libapt-pkg6.0t64 \
