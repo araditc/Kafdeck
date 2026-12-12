@@ -39,11 +39,6 @@
         "resolved": "2.16.0",
         "contentHash": "cr/wX7+G/rqOwN88Imxxco+OMGG6XslgSFh9xMb3utHY7/iWfssD2AY9MF7rsGdGm+mGuRw+1IQ+Zslris9IoQ=="
       },
-      "Microsoft.Bcl.Cryptography": {
-        "type": "Transitive",
-        "resolved": "10.0.2",
-        "contentHash": "LG9Yll3B5aNpxv0+D47g6LiOiKBIlodhcHdQwcYzo8VeexFLGqx5ymetmA2aBRyo9cCcWsQWrFsdbsr8LvmWDw=="
-      },
       "Microsoft.CodeCoverage": {
         "type": "Transitive",
         "resolved": "18.11.0",
@@ -227,23 +222,23 @@
       "kafdeck": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )"
         }
       },
       "kafdeck.api": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )",
-          "Kafdeck.Infrastructure.Configuration": "[1.0.0, )",
-          "Kafdeck.Infrastructure.Ecosystem": "[1.0.0, )",
-          "Kafdeck.Infrastructure.Kafka": "[1.0.0, )",
-          "Kafdeck.Infrastructure.Persistence": "[1.0.0, )",
-          "Kafdeck.Infrastructure.Security": "[1.0.0, )",
-          "Kafdeck.Modules.Administration": "[1.0.0, )",
-          "Kafdeck.Modules.Clusters": "[1.0.0, )",
-          "Kafdeck.Modules.Consumers": "[1.0.0, )",
-          "Kafdeck.Modules.Schemas": "[1.0.0, )",
-          "Kafdeck.Modules.Topics": "[1.0.0, )",
+          "Kafdeck.Core": "[1.1.0, )",
+          "Kafdeck.Infrastructure.Configuration": "[1.1.0, )",
+          "Kafdeck.Infrastructure.Ecosystem": "[1.1.0, )",
+          "Kafdeck.Infrastructure.Kafka": "[1.1.0, )",
+          "Kafdeck.Infrastructure.Persistence": "[1.1.0, )",
+          "Kafdeck.Infrastructure.Security": "[1.1.0, )",
+          "Kafdeck.Modules.Administration": "[1.1.0, )",
+          "Kafdeck.Modules.Clusters": "[1.1.0, )",
+          "Kafdeck.Modules.Consumers": "[1.1.0, )",
+          "Kafdeck.Modules.Schemas": "[1.1.0, )",
+          "Kafdeck.Modules.Topics": "[1.1.0, )",
           "Microsoft.AspNetCore.Authentication.OpenIdConnect": "[10.0.13, )",
           "OpenTelemetry.Exporter.OpenTelemetryProtocol": "[1.20.0, )",
           "OpenTelemetry.Extensions.Hosting": "[1.20.0, )",
@@ -256,31 +251,31 @@
       "kafdeck.infrastructure.configuration": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )"
         }
       },
       "kafdeck.infrastructure.ecosystem": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )",
-          "Kafdeck.Infrastructure.Configuration": "[1.0.0, )",
-          "Kafdeck.Modules.Administration": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )",
+          "Kafdeck.Infrastructure.Configuration": "[1.1.0, )",
+          "Kafdeck.Modules.Administration": "[1.1.0, )"
         }
       },
       "kafdeck.infrastructure.kafka": {
         "type": "Project",
         "dependencies": {
           "Confluent.Kafka": "[2.16.0, )",
-          "Kafdeck.Core": "[1.0.0, )",
-          "Kafdeck.Infrastructure.Configuration": "[1.0.0, )",
-          "Kafdeck.Modules.Administration": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )",
+          "Kafdeck.Infrastructure.Configuration": "[1.1.0, )",
+          "Kafdeck.Modules.Administration": "[1.1.0, )"
         }
       },
       "kafdeck.infrastructure.persistence": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Modules.Administration": "[1.0.0, )",
-          "Kafdeck.Modules.Connect": "[1.0.0, )",
+          "Kafdeck.Modules.Administration": "[1.1.0, )",
+          "Kafdeck.Modules.Connect": "[1.1.0, )",
           "Microsoft.Data.Sqlite": "[10.0.13, )",
           "Npgsql": "[10.0.3, )"
         }
@@ -290,84 +285,84 @@
         "dependencies": {
           "Apache.Avro": "[1.12.2, )",
           "Google.Protobuf": "[3.36.2, )",
-          "Kafdeck.Core": "[1.0.0, )",
-          "Kafdeck.Infrastructure.Configuration": "[1.0.0, )",
-          "Kafdeck.Modules.Administration": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )",
+          "Kafdeck.Infrastructure.Configuration": "[1.1.0, )",
+          "Kafdeck.Modules.Administration": "[1.1.0, )"
         }
       },
       "kafdeck.infrastructure.security": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )",
-          "Kafdeck.Modules.Administration": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )",
+          "Kafdeck.Modules.Administration": "[1.1.0, )"
         }
       },
       "kafdeck.infrastructure.serde": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )"
         }
       },
       "kafdeck.mcp": {
         "type": "Project",
         "dependencies": {
-          "kafdeck": "[1.0.0, )"
+          "kafdeck": "[1.1.0, )"
         }
       },
       "kafdeck.modules.administration": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )"
         }
       },
       "kafdeck.modules.clusters": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )"
         }
       },
       "kafdeck.modules.connect": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )",
-          "Kafdeck.Modules.Administration": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )",
+          "Kafdeck.Modules.Administration": "[1.1.0, )"
         }
       },
       "kafdeck.modules.consumers": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )",
-          "Kafdeck.Modules.Administration": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )",
+          "Kafdeck.Modules.Administration": "[1.1.0, )"
         }
       },
       "kafdeck.modules.generator": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )",
-          "Kafdeck.Modules.Administration": "[1.0.0, )",
-          "Kafdeck.Modules.Records": "[1.0.0, )",
-          "Kafdeck.Modules.Schemas": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )",
+          "Kafdeck.Modules.Administration": "[1.1.0, )",
+          "Kafdeck.Modules.Records": "[1.1.0, )",
+          "Kafdeck.Modules.Schemas": "[1.1.0, )"
         }
       },
       "kafdeck.modules.records": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )",
-          "Kafdeck.Modules.Administration": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )",
+          "Kafdeck.Modules.Administration": "[1.1.0, )"
         }
       },
       "kafdeck.modules.schemas": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )",
-          "Kafdeck.Modules.Administration": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )",
+          "Kafdeck.Modules.Administration": "[1.1.0, )"
         }
       },
       "kafdeck.modules.topics": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )",
-          "Kafdeck.Modules.Administration": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )",
+          "Kafdeck.Modules.Administration": "[1.1.0, )"
         }
       },
       "Apache.Avro": {
@@ -403,6 +398,12 @@
         "dependencies": {
           "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.19.2"
         }
+      },
+      "Microsoft.Bcl.Cryptography": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA=="
       },
       "Microsoft.Data.Sqlite": {
         "type": "CentralTransitive",
