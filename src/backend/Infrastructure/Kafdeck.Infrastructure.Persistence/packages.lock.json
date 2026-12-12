@@ -76,14 +76,14 @@
       "kafdeck.modules.administration": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )"
         }
       },
       "kafdeck.modules.connect": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )",
-          "Kafdeck.Modules.Administration": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )",
+          "Kafdeck.Modules.Administration": "[1.1.0, )"
         }
       }
     }
