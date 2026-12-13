@@ -1,6 +1,6 @@
 import { ApplicationCopyError } from '../../shared/presentationProblem.js';
 import { t } from '../../shared/i18n.js';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { mutationApi, type MutationStatus } from '../mutations/mutationApi.js';
 import { GovernanceOperationReview } from './GovernanceOperationReview.js';
 import { attributionApi, assertRateCardOperation, decimalEvidence, measurementOf, parseWorkflowJson, type MeasuredKind, type MeasurementPage, type RateCardDocument, type RateCardOperation, type RateCardState, type RateCardVersion } from './workflowApi.js';
@@ -8,6 +8,7 @@ import { useGovernanceSession } from './useGovernanceSession.js';
 
 function defaultInterval(){const end=Math.floor(Date.now()/60_000)*60_000;return {from:new Date(end-3_600_000).toISOString(),to:new Date(end).toISOString()};}
 export function AttributionPanel({clusterId}:{clusterId:string}) {
+  const queryGeneration=useRef(0);
   const [from,setFrom]=useState(()=>defaultInterval().from),[to,setTo]=useState(()=>defaultInterval().to),[resource,setResource]=useState('');
   const [family,setFamily]=useState<'measurements'|'attribution'|'dashboards'>('dashboards'),[page,setPage]=useState<MeasurementPage|null>(null);
   const [versions,setVersions]=useState<RateCardVersion[]>([]),[cursor,setCursor]=useState<string|null>(null),[state,setState]=useState<RateCardState|null>(null);
@@ -16,10 +17,10 @@ export function AttributionPanel({clusterId}:{clusterId:string}) {
   const [stableKey,setStableKey]=useState(''),[lookup,setLookup]=useState(''),[review,setReview]=useState<RateCardOperation|null>(null);
   const query=()=>({clusterId,fromUtc:from,toUtc:to,...(resource?{resourceId:resource}:{})});
   async function loadRates(signal:AbortSignal,more=false){const [values,active]=await Promise.all([attributionApi.versions(clusterId,more?cursor:null,signal),attributionApi.state(clusterId,signal)]);if(!signal.aborted){setVersions(previous=>more?[...previous,...values.items].slice(-1000):values.items);setCursor(values.nextCursor);setState(active);setLoaded(true);}}
-  async function read(signal:AbortSignal,more=false){const value=await attributionApi.windows(family,query(),more?page?.nextCursor:null,signal);if(!signal.aborted)setPage(value);}
-  const {busy,error,run}=useGovernanceSession(clusterId,()=>{const interval=defaultInterval();setFrom(interval.from);setTo(interval.to);setResource('');setFamily('dashboards');setPage(null);setVersions([]);setCursor(null);setState(null);setLoaded(false);setReview(null);setLookup('');setSelectedVersion('');setMetric('trafficBytes');setCurrency('USD');setAmount('');setRateFrom('');setRateTo('');setWeights('[]');setEnabled(true);setStableKey(crypto.randomUUID());},async signal=>{const interval=defaultInterval();await Promise.all([loadRates(signal),attributionApi.windows('dashboards',{clusterId,fromUtc:interval.from,toUtc:interval.to},null,signal).then(value=>{if(!signal.aborted)setPage(value);})]);});
+  async function read(signal:AbortSignal,more=false){const generation=++queryGeneration.current;const value=await attributionApi.windows(family,query(),more?page?.nextCursor:null,signal);if(!signal.aborted&&generation===queryGeneration.current)setPage(value);}
+  const {busy,error,run}=useGovernanceSession(clusterId,()=>{queryGeneration.current++;const interval=defaultInterval();setFrom(interval.from);setTo(interval.to);setResource('');setFamily('dashboards');setPage(null);setVersions([]);setCursor(null);setState(null);setLoaded(false);setReview(null);setLookup('');setSelectedVersion('');setMetric('trafficBytes');setCurrency('USD');setAmount('');setRateFrom('');setRateTo('');setWeights('[]');setEnabled(true);setStableKey(crypto.randomUUID());},async signal=>{const generation=++queryGeneration.current;const interval=defaultInterval();await Promise.all([loadRates(signal),attributionApi.windows('dashboards',{clusterId,fromUtc:interval.from,toUtc:interval.to},null,signal).then(value=>{if(!signal.aborted&&generation===queryGeneration.current)setPage(value);})]);});
   function invalidate(){setReview(null);}
-  function invalidateQuery(){setPage(null);}
+  function invalidateQuery(){queryGeneration.current++;setPage(null);}
   async function inspect(id:string,signal:AbortSignal){setReview(null);const value=await attributionApi.operation(id,signal);assertRateCardOperation(value,clusterId);if(!signal.aborted){setLookup(id);setReview(value);}}
   function update(operation:MutationStatus){if(!review)throw new ApplicationCopyError("Reload immutable rate-card material.");const value={...review,operation};assertRateCardOperation(value,clusterId);setReview(value);}
   function document():RateCardDocument{return {metricKind:metric,unit:metric==='trafficBytes'?'bytes':'byteSeconds',currency,amount,effectiveFromUtc:rateFrom,effectiveToUtc:rateTo,weights:parseWorkflowJson(weights) as RateCardDocument['weights']};}
