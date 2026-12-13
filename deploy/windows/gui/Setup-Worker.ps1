@@ -65,6 +65,8 @@ try {
 } catch {
     # Do not forward PowerShell records, native output, SQL, credentials or setup codes into GUI logs.
     if($_.Exception.Message -eq 'Restart Windows, then run this SAME installer again.') {Send-Event @{stage='reboot'};exit 3010}
-    Send-Event @{stage='failed';category=$_.Exception.GetType().Name;source=[IO.Path]::GetFileName($_.InvocationInfo.ScriptName);line=$_.InvocationInfo.ScriptLineNumber}
+    $frames=@([regex]::Matches([string]$_.ScriptStackTrace,'(?i)(Upgrade-Kafdeck\.ps1|Offline-Upgrade\.ps1|Offline-Tools\.ps1|Windows-Services\.ps1|Setup-Worker\.ps1): line ([0-9]+)') | ForEach-Object { @{source=$_.Groups[1].Value;line=[int]$_.Groups[2].Value} })
+    $types=@();$codes=@();$exception=$_.Exception;while($exception -and $types.Count -lt 5){$types+= $exception.GetType().Name;$codes+= [int]$exception.HResult;$exception=$exception.InnerException}
+    Send-Event @{stage='failed';category=$_.Exception.GetType().Name;source=[IO.Path]::GetFileName($_.InvocationInfo.ScriptName);line=$_.InvocationInfo.ScriptLineNumber;frames=$frames;exceptionTypes=$types;exceptionHResults=$codes}
     exit 1
 } finally {if($request){$request.password=$null}}
