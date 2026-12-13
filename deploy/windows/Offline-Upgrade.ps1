@@ -52,7 +52,19 @@ function Write-UpgradeJournal([string]$Path, [object]$Value) {
     $temporary = $Path + '.new'
     $stream = [IO.File]::Open($temporary, 'Create', 'Write', 'None')
     try { $stream.Write($bytes, 0, $bytes.Length); $stream.Flush($true) } finally { $stream.Dispose() }
-    if (Test-Path -LiteralPath $Path) { [IO.File]::Replace($temporary, $Path, [NullString]::Value) }
+    if (Test-Path -LiteralPath $Path) {
+        # ReplaceFile error 1175 and sharing/lock violations leave both paths
+        # intact. Retry these transient failures without a non-atomic fallback.
+        for ($attempt = 0; ; $attempt++) {
+            try { [IO.File]::Replace($temporary, $Path, [NullString]::Value); break }
+            catch {
+                $cause = $_.Exception
+                while ($cause.InnerException) { $cause = $cause.InnerException }
+                if ($cause -isnot [IO.IOException] -or $cause.HResult -notin @(-2147023721,-2147024864,-2147024863) -or $attempt -ge 24) { throw }
+                Start-Sleep -Milliseconds 200
+            }
+        }
+    }
     else { [IO.File]::Move($temporary, $Path) }
 }
 

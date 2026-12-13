@@ -57,6 +57,9 @@ jobs:
       - name: Exercise real owned Windows service removal and retained data
         shell: powershell
         run: ./scripts/package/test-setup-service-removal.ps1
+      - name: Exercise atomic journal replacement with a transient file lock
+        shell: powershell
+        run: ./scripts/package/test-journal-file-lock.ps1
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           category: /csharp-windows-setup
