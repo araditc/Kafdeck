@@ -23,7 +23,7 @@ function Worker([object]$Request,[string]$Script=$script:worker){
         $text=$output.GetAwaiter().GetResult();$null=$errors.GetAwaiter().GetResult()
         Assert-True (!$text.Contains($script:password)) 'Windows password leaked into worker output.'
         $events=@($text -split '\r?\n'|Where-Object {$_ -match '^\{'}|ForEach-Object {$_|ConvertFrom-Json})
-        $script:lastWorker=@{exit=$process.ExitCode;stage=$events[-1].stage;category=$events[-1].category;source=$events[-1].source;line=$events[-1].line}
+        $script:lastWorker=@{exit=$process.ExitCode;stage=$events[-1].stage;category=$events[-1].category;source=$events[-1].source;line=$events[-1].line;frames=$events[-1].frames;exceptionTypes=$events[-1].exceptionTypes}
         return @{exit=$process.ExitCode;event=$events[-1]}
     } finally {$process.Dispose()}
 }
