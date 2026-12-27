@@ -17,6 +17,7 @@
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.NET.ILLink.Tasks" PrivateAssets="all" />
     <EmbeddedResource Include="$(SetupAssets)/payload.zip" LogicalName="Setup.payload.zip" Condition="Exists('$(SetupAssets)/payload.zip')" />
     <EmbeddedResource Include="$(SetupAssets)/metadata.json" LogicalName="Setup.metadata.json" Condition="Exists('$(SetupAssets)/metadata.json')" />
     <EmbeddedResource Include="$(SetupAssets)/agreement.txt" LogicalName="Setup.agreement.txt" Condition="Exists('$(SetupAssets)/agreement.txt')" />
