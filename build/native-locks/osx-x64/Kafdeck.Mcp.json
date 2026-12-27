@@ -5,7 +5,7 @@
       "kafdeck": {
         "type": "Project",
         "dependencies": {
-          "Kafdeck.Core": "[1.0.0, )"
+          "Kafdeck.Core": "[1.1.0, )"
         }
       },
       "kafdeck.core": {

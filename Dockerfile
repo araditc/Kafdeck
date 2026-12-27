@@ -16,7 +16,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0.16-noble@sha256:e4f02c02f087efd118ac2d
 # Patch the vulnerable glibc packages before removing the unused package manager.
 # Fail closed if the admitted fixed Ubuntu revision is unavailable.
 RUN apt-get -o Acquire::Retries=2 update \
-    && apt-get install -y --no-install-recommends libc6=2.39-0ubuntu8.13 libc-bin=2.39-0ubuntu8.13 \
+    && apt-get install -y --no-install-recommends libc6=2.39-0ubuntu8.14 libc-bin=2.39-0ubuntu8.14 \
     && apt-get -o Acquire::Retries=0 purge -y --allow-remove-essential apt libapt-pkg6.0t64 \
     && test ! -e /usr/bin/apt-get \
     && test -z "$(dpkg-query -W -f='${db:Status-Status}\n' apt libapt-pkg6.0t64 2>/dev/null | grep '^installed$')" \
